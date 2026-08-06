@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Материалы к Уроку Дизайн Без AI-Слопа | Мастодонт</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Benzin';src:url('fonts/Benzin-Semibold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'Benzin';src:url('fonts/Benzin-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Benzin';src:url('fonts/Benzin-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+:root{
+  --bg:#08080A;
+  --bg2:#101015;
+  --bg3:#16161C;
+  --ink:#F4F1E8;
+  --dim:#8B8778;
+  --a1:#F2DB82;
+  --a2:#FF7A3D;
+  --line:rgba(242,219,130,.14);
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:'Manrope',system-ui,sans-serif;
+  font-size:17px;line-height:1.65;
+  overflow-x:hidden;position:relative;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 15% 0%,rgba(242,219,130,.09),transparent 60%),
+    radial-gradient(ellipse 50% 40% at 90% 25%,rgba(255,122,61,.07),transparent 60%),
+    radial-gradient(ellipse 60% 40% at 50% 100%,rgba(242,219,130,.05),transparent 60%);
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--a1),var(--a2));border-radius:99px}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,36px);position:relative;z-index:1}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(8,8,10,.86);backdrop-filter:blur(16px);
+  border-bottom:1px solid transparent;
+  border-image:linear-gradient(90deg,transparent,var(--a1),var(--a2),transparent) 1;
+}
+nav .in{display:flex;justify-content:space-between;align-items:center;gap:20px;height:62px;flex-wrap:wrap}
+.brand{font-family:'Benzin',sans-serif;font-size:19px;letter-spacing:.06em;text-transform:uppercase}
+.navlinks{display:flex;gap:8px;flex-wrap:wrap}
+.navlinks a{
+  color:var(--dim);text-decoration:none;font-size:14px;font-weight:600;
+  padding:7px 14px;border:1px solid var(--line);border-radius:99px;transition:.2s;
+}
+.navlinks a:hover{color:var(--ink);border-color:var(--a1);background:rgba(242,219,130,.07)}
+
+/* HERO */
+.hero{padding:clamp(48px,9vw,96px) 0 clamp(36px,6vw,64px)}
+.tag{
+  display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--a1);border:1px solid var(--line);
+  padding:8px 16px;margin-bottom:26px;
+}
+h1{
+  font-family:'Benzin',sans-serif;font-size:clamp(30px,6.4vw,60px);line-height:1.06;
+  text-transform:uppercase;letter-spacing:-.01em;margin-bottom:20px;
+  background:linear-gradient(100deg,var(--a1) 10%,var(--a2) 60%,var(--a1) 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lede{color:var(--dim);font-size:clamp(16px,1.7vw,20px);max-width:62ch;margin-bottom:32px}
+.watch{
+  display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:#08080A;
+  background:linear-gradient(100deg,var(--a1),var(--a2));
+  font-weight:800;font-size:16px;padding:15px 28px;border-radius:99px;
+  box-shadow:0 14px 40px rgba(242,219,130,.22);transition:transform .2s,box-shadow .2s;
+}
+.watch:hover{transform:translateY(-2px);box-shadow:0 18px 50px rgba(242,219,130,.34)}
+
+/* SECTIONS */
+section{padding:clamp(38px,6vw,68px) 0;border-top:1px solid var(--line)}
+h2{
+  font-family:'Benzin',sans-serif;font-size:clamp(22px,3.4vw,34px);
+  text-transform:uppercase;letter-spacing:.01em;margin-bottom:28px;
+}
+h2 span{background:linear-gradient(100deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.c{
+  position:relative;overflow:hidden;background:var(--bg2);
+  border:1px solid var(--line);border-radius:16px;padding:26px 22px;
+}
+.c::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--a1),var(--a2))}
+.c .ic{font-size:24px;margin-bottom:12px;display:block}
+.c b{display:block;font-size:17px;font-weight:800;margin-bottom:6px}
+.c p{color:var(--dim);font-size:15px;line-height:1.55}
+
+.tools{display:grid;gap:12px}
+.t{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px 22px;
+  text-decoration:none;color:inherit;transition:.2s;
+}
+.t:hover{border-color:var(--a1);transform:translateX(4px)}
+.t .nm{font-weight:800;font-size:17px}
+.t .ds{color:var(--dim);font-size:14px;display:block;font-weight:400;margin-top:2px}
+.pill{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  border:1px solid var(--line);color:var(--a1);padding:6px 12px;border-radius:99px;white-space:nowrap}
+.pill.pay{color:var(--a2);border-color:rgba(255,122,61,.3)}
+
+/* STEPS */
+.step{
+  position:relative;overflow:hidden;background:var(--bg2);border:1px solid var(--line);
+  border-radius:20px;padding:clamp(24px,3.4vw,36px);margin-bottom:20px;
+}
+.step::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--a1),var(--a2))}
+.step::after{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;pointer-events:none;
+  background:radial-gradient(circle,rgba(242,219,130,.1),transparent 70%)}
+.num{font-family:'Benzin',sans-serif;font-size:clamp(34px,5vw,52px);line-height:1;
+  background:linear-gradient(100deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;
+  margin-bottom:8px;display:block}
+.step h3{font-family:'Benzin',sans-serif;font-size:clamp(19px,2.6vw,26px);text-transform:uppercase;margin-bottom:12px;position:relative}
+.step > p{color:var(--dim);margin-bottom:18px;position:relative}
+.acts{list-style:none;margin:0 0 18px;position:relative}
+.acts li{padding:7px 0 7px 24px;position:relative;font-size:16px}
+.acts li::before{content:'▸';position:absolute;left:0;color:var(--a1)}
+.acts a{color:var(--a1);text-decoration:none;border-bottom:1px solid rgba(242,219,130,.3)}
+.acts a:hover{border-color:var(--a1)}
+.hint{
+  position:relative;background:rgba(242,219,130,.06);border:1px solid var(--line);
+  border-radius:12px;padding:14px 18px;font-size:15px;color:var(--ink);margin-top:16px;
+}
+.hint b{color:var(--a1)}
+
+/* PROMPT */
+.pr{position:relative;margin:18px 0 0;border-radius:14px;overflow:hidden;
+  border:1px solid var(--line);border-left:3px solid transparent;
+  border-image:linear-gradient(180deg,var(--a1),var(--a2)) 1;
+  background:var(--bg3);box-shadow:0 10px 34px rgba(0,0,0,.4),0 0 30px rgba(242,219,130,.05)}
+.pr .hd{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.pr .lb{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--a1)}
+.cp{background:transparent;border:1px solid var(--line);color:var(--ink);cursor:pointer;
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  padding:7px 14px;border-radius:99px;transition:.2s}
+.cp:hover{border-color:var(--a1);color:var(--a1)}
+.cp.ok{background:var(--a1);color:#08080A;border-color:var(--a1)}
+.pr pre{margin:0;padding:18px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;
+  line-height:1.7;color:#D8D4C6;white-space:pre-wrap;word-break:break-word}
+
+/* FORMULA */
+.f4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.f4 .fi{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:24px 20px;position:relative;overflow:hidden}
+.f4 .fi::before{content:'';position:absolute;top:0;left:0;width:44px;height:3px;background:linear-gradient(90deg,var(--a1),var(--a2))}
+.f4 .fn{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--a1);text-transform:uppercase}
+.f4 .ft{font-family:'Benzin',sans-serif;font-size:20px;text-transform:uppercase;margin:10px 0 8px}
+.f4 .fd{color:var(--dim);font-size:15px;line-height:1.55}
+
+/* LINKS */
+.lks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.lk{display:flex;align-items:center;gap:14px;background:var(--bg2);border:1px solid var(--line);
+  border-radius:14px;padding:16px 18px;text-decoration:none;color:inherit;transition:.2s}
+.lk:hover{border-color:var(--a1);background:rgba(242,219,130,.05)}
+.lk .e{font-size:20px}
+.lk b{display:block;font-size:16px}
+.lk span{color:var(--dim);font-size:13px}
+
+/* CTA */
+.cta{position:relative;overflow:hidden;background:var(--bg2);border:1px solid var(--line);
+  border-radius:24px;padding:clamp(28px,4vw,44px);margin:clamp(38px,6vw,64px) 0;
+  animation:gl 3s ease-in-out infinite alternate}
+@keyframes gl{from{box-shadow:0 0 40px rgba(242,219,130,.06)}to{box-shadow:0 0 70px rgba(242,219,130,.16)}}
+.cta::before{content:'';position:absolute;top:-80px;left:-80px;width:280px;height:280px;pointer-events:none;
+  background:radial-gradient(circle,rgba(242,219,130,.14),transparent 70%)}
+.cta::after{content:'';position:absolute;bottom:-80px;right:-80px;width:280px;height:280px;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,122,61,.12),transparent 70%)}
+.cta h2{position:relative;margin-bottom:26px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;position:relative}
+.cols h4{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--a1);margin-bottom:14px}
+.cols ul{list-style:none}
+.cols li{padding:8px 0;font-size:15.5px;line-height:1.5}
+.ctabot{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;
+  margin-top:30px;padding-top:24px;border-top:1px solid var(--line);position:relative}
+.ctabot .free{font-size:16px;color:var(--dim)}
+.ctabot .free b{color:var(--a1)}
+.ctabtn{display:inline-block;background:linear-gradient(100deg,var(--a1),var(--a2));color:#08080A;
+  font-weight:800;font-size:16px;padding:15px 30px;border-radius:99px;text-decoration:none;transition:transform .2s}
+.ctabtn:hover{transform:translateY(-2px)}
+
+footer{border-top:1px solid var(--line);padding:34px 0 46px;text-align:center}
+footer .fb{font-family:'Benzin',sans-serif;font-size:20px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+footer p{color:var(--dim);font-size:14px}
+footer a{color:var(--a1);text-decoration:none}
+
+@media (max-width:640px){
+  nav .in{height:auto;padding:12px 0}
+  .navlinks a{padding:6px 11px;font-size:13px}
+  .pr pre{font-size:12.5px}
+}
+@media (min-width:2200px){ .wrap{max-width:1240px} }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap in">
+  <span class="brand">Мастодонт</span>
+  <span class="navlinks">
+    <a href="#tools">Инструменты</a>
+    <a href="#steps">Шаги</a>
+    <a href="#formula">Формула</a>
+    <a href="#links">Ссылки</a>
+  </span>
+</div></nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <span class="tag">Материалы к уроку</span>
+    <h1>Дизайн, который<br>не выглядит как ИИ</h1>
+    <p class="lede">Три шага, после которых Claude перестаёт лепить всем один и тот же сайт: библиотека вкуса, два дизайн-скилла с MCP и сборка веером из пяти версий. Все промпты ниже - рабочие, скопировал и вставил.</p>
+    <a class="watch" href="https://youtu.be/aTEvOXfXFZQ" target="_blank" rel="noopener">▶ Смотреть видео</a>
+  </header>
+
+  <section>
+    <h2>Что ты <span>научишься делать</span></h2>
+    <div class="cards">
+      <div class="c"><span class="ic">🗂</span><b>Собирать библиотеку вкуса</b><p>Claude сам разложит твои скриншоты по семьям стилей и даст словарь, которым дальше с ним разговаривать.</p></div>
+      <div class="c"><span class="ic">🧩</span><b>Ставить дизайн-скиллы</b><p>Impeccable и Taste Skill ставятся одним промптом прямо в чат, без терминала и установщиков.</p></div>
+      <div class="c"><span class="ic">🖼</span><b>Генерить картинки из Claude</b><p>Higgsfield по MCP: модель сама сходит за картинками в 2K и вставит их в готовый слот вёрстки.</p></div>
+      <div class="c"><span class="ic">🎛</span><b>Собирать панель твиков</b><p>Интерфейс прямо на сайте: шрифты, цвета и анимации ползунками, нужный CSS копируется кнопкой.</p></div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <h2>Что <span>понадобится</span></h2>
+    <div class="tools">
+      <a class="t" href="https://claude.com/claude-code" target="_blank" rel="noopener"><span><span class="nm">Claude Code</span><span class="ds">Среда, в которой всё собирается</span></span><span class="pill pay">по подписке</span></a>
+      <a class="t" href="https://impeccable.style/" target="_blank" rel="noopener"><span><span class="nm">Impeccable</span><span class="ds">Дизайн-скилл, 23 команды, каталог из 58 паттернов слопа</span></span><span class="pill">бесплатно</span></a>
+      <a class="t" href="https://www.tasteskill.dev/" target="_blank" rel="noopener"><span><span class="nm">Taste Skill</span><span class="ds">Второй скилл, ставит сразу 13 навыков</span></span><span class="pill">бесплатно</span></a>
+      <a class="t" href="https://higgsfield.ai/mcp" target="_blank" rel="noopener"><span><span class="nm">Higgsfield MCP</span><span class="ds">Генерация картинок, весь проект в видео - 56 кредитов</span></span><span class="pill pay">кредиты</span></a>
+      <a class="t" href="https://21st.dev/" target="_blank" rel="noopener"><span><span class="nm">21st.dev</span><span class="ds">Библиотека компонентов с готовыми промптами</span></span><span class="pill">бесплатно</span></a>
+    </div>
+  </section>
+
+  <section id="steps">
+    <h2>Пошагово</h2>
+
+    <div class="step">
+      <span class="num">01</span>
+      <h3>Библиотека вкуса</h3>
+      <p>Набери 20 скриншотов сайтов, которые тебе нравятся, и сложи в папку <code>screens</code> рядом с проектом. Это твой вкус в файлах - дальше Claude берёт стиль оттуда, а не из головы.</p>
+      <ul class="acts">
+        <li><a href="https://www.awwwards.com/websites/" target="_blank" rel="noopener">Awwwards</a> - раздел Site of the Day</li>
+        <li><a href="https://dribbble.com/search/web-design" target="_blank" rel="noopener">Dribbble</a> - поиск web design, сортировка Popular</li>
+        <li><a href="https://www.pinterest.com/search/pins/?q=web%20design" target="_blank" rel="noopener">Pinterest</a> и закладки в X</li>
+      </ul>
+      <div class="pr">
+        <div class="hd"><span class="lb">💬 Промпт 1 - каталог референсов</span><button class="cp">Скопировать</button></div>
+        <pre>собери мне локальный каталог референсов и запусти его на локальном сервере, не файлом
+рядом папка screens там скриншоты сайтов которые мне нравятся
+сначала посмотри каждую картинку по очереди и вытащи с неё название сайта, стиль, шрифты, цвет, текстуру, сетку
+дальше собери приложение:
+1 сгруппируй все скриншоты по семьям стилей, каждой семье дай короткое название из двух трёх слов
+2 сверху панель фильтров по семьям, у каждой счётчик сколько внутри, слева кнопка все с общим числом, справа плашка сколько всего семей получилось
+3 сетка карточек: превью скриншота, название сайта, подпись семьи и теги словарь чем этот дизайн держится. если тегов больше трёх показывай три и плюс сколько осталось
+4 по клику на карточку модалка: название, семья, одна строка почему этот дизайн работает, полный список тегов
+5 в модалке блок рецепта картинки: шаблон вида подставь свой объект, отправить в higgsfield gpt image 2 в качестве 2k, и под ним готовый текст рецепта под этот стиль
+6 в модалке три кнопки скопировать бриф это описание для сборки всего сайта в этом стиле, скопировать промпт картинки, закрыть
+7 на каждую семью отдельный экран со сводным словарём стиля, там теги всей семьи в одном месте
+всё тяни из папки screens автоматически, ничего не вписывай руками, добавлю картинки потом сам подхватит
+оформи тёмно, моношрифтом, как технический каталог. без фиолетовых градиентов и без inter</pre>
+      </div>
+      <div class="hint">💡 <b>Не пугайся ожидания:</b> модель читает скриншоты по одному. На 21 картинку уходит около десяти минут - запускай и иди пить кофе.</div>
+    </div>
+
+    <div class="step">
+      <span class="num">02</span>
+      <h3>Ставим скиллы и подключаем MCP</h3>
+      <p>Руками ничего не устанавливаем - просто просим Claude поставить их себе. Скиллы ложатся в папку проекта, а не глобально: открыл другой проект - ставь заново.</p>
+      <div class="pr">
+        <div class="hd"><span class="lb">💬 Промпт 2 - установка обоих скиллов</span><button class="cp">Скопировать</button></div>
+        <pre>поставь себе два дизайн-скилла в этот проект
+https://github.com/pbakaus/impeccable
+https://github.com/Leonxlnx/taste-skill
+скачай репозитории и положи скиллы в .claude/skills этого проекта
+второй это не один скилл а тринадцать, ставь все
+в конце покажи списком что реально встало</pre>
+      </div>
+      <ul class="acts" style="margin-top:20px">
+        <li>Копируешь ссылку <a href="https://higgsfield.ai/mcp" target="_blank" rel="noopener">higgsfield.ai/mcp</a></li>
+        <li>В Claude Code: Connectors → Manage Connectors → Add → Custom connector</li>
+        <li>Вставляешь ссылку, называешь higgsfield, жмёшь Add</li>
+        <li>В браузере жмёшь Connect, потом Allow</li>
+      </ul>
+      <div class="hint">💡 <b>Требуй список в конце.</b> Во втором репозитории не один скилл, а тринадцать. Без явной просьбы показать установленное модель поставит половину и напишет, что всё готово.</div>
+    </div>
+
+    <div class="step">
+      <span class="num">03</span>
+      <h3>Сборка веером - 5 сайтов одним промптом</h3>
+      <p>Не пытайся получить всё с одного захода, это лотерея. Закидываешь широкую сеть на пять эстетик сразу и выбираешь глазами.</p>
+      <div class="pr">
+        <div class="hd"><span class="lb">💬 Промпт 3 - пять версий сайта</span><button class="cp">Скопировать</button></div>
+        <pre>собери лендинг для венчурного фонда mastodont ventures, они заходят в ии стартапы на самом раннем этапе
+главная кнопка прислать свой проект — на странице она подписана send us your project, стоит в первом экране и повторяется в конце страницы
+
+интент: чтобы основатель за 3 секунды подумал эти люди видят будущее раньше остальных и им можно доверить свой проект. спокойная сила, без хайпа и без пафоса
+
+всегда: одна большая монументальная картинка держит страницу, изображение вплетено в макет а не лежит отдельной шапкой, высокая типографическая иерархия, заголовок это утверждение о деле фонда а не лозунг, технические пометки на полях
+никогда: фиолетовые градиенты, глянцевые 3d шары, стоковые улыбки, всё скругленное, сетка иконок с фичами, inter и системные шрифты, радужная палитра
+
+сделай 5 версий страницы, каждая в своей папке v1 v2 v3 v4 v5, интент и запреты одинаковые для всех
+не смешивай направления, каждая версия честно уходит в свою эстетику
+
+важно: картинки первого экрана придут позже. сейчас ничего не генерируй и не подбирай
+в каждой версии зарезервируй место под главную картинку ровно там, где сказано в строке место, с правильными пропорциями, и заполни его плоской css заглушкой в палитре направления
+размеры шрифтов и воздуха задай так, будто картинка уже стоит, чтобы настоящая встала без единого изменения вёрстки
+
+направление 1 бумажный коллаж: рваная бумага, полароид, скотч и скрепки, ransom-буквы, гранж-скан, штампы, чёрное на белом, один акцентный цвет
+референс screens/реф1.jpg посмотри его до вёрстки, повторяй ощущение а не содержание
+будущая картинка: скан рваного бумажного коллажа с полароидом и штампом
+место: изолированный коллаж справа по центру на бумажном фоне, вокруг моно-выноски
+
+направление 2 кислотный плакат: жёлтый на чёрном, плакатный гротеск во весь экран, силуэты, гигантский астериск, номерные блоки, контур-повтор, гранж-шум
+референс screens/реф3.jpg посмотри его до вёрстки, повторяй ощущение а не содержание
+будущая картинка: дуотон силуэт в движении, кислотный жёлтый на чёрном
+место: во весь экран, заголовок слева по самой тёмной части кадра
+
+направление 3 тёмная сцена: луч прожектора, чёрная сцена, узкий гротеск, ч/б фото, много воздуха, тёплый свет, висящая лампа
+референс screens/реф7.jpg посмотри его до вёрстки, повторяй ощущение а не содержание
+будущая картинка: ч/б кадр с одним источником света в темноте, много пустоты сверху
+место: во весь экран, верхняя половина тёмный воздух под мелкий центрированный заголовок
+
+направление 4 металл и электрик: электрик синий, жидкий металл, сжатый гротеск, модульные блоки, мелкие подписи, серые заливки, текст сквозь фото
+референс screens/реф5.jpg посмотри его до вёрстки, повторяй ощущение а не содержание
+будущая картинка: макро жидкого металла с электрик синим отсветом
+место: правая половина кадра, текстовая колонка слева, мелкие подписи по краю
+
+направление 5 алый акцент: алый на сером, тонкий сериф, ч/б стрит фото, красная плашка, круглая маска, триптих, наклонный дисплей
+референс screens/реф9.jpg посмотри его до вёрстки, повторяй ощущение а не содержание
+будущая картинка: ч/б портрет в круглой маске с алой плашкой
+место: правая половина на сером, слева колонка с тонким серифом
+
+у каждой версии сверху панель переключения версий в две строки: номер сверху, название снизу, плюс кнопка all 5 и подпись keys 1-5, переключение клавишами 1-5
+графику и фактуру рисуй кодом, генераторы картинок пока не подключаем
+весь текст на странице на английском
+тон текста: короткое утверждение с характером, а не рекламный лозунг
+используй скилл impeccable</pre>
+      </div>
+      <div class="hint">💡 <b>Главная находка:</b> строчка про резерв места под картинку. Благодаря ей фото встанет в готовый слот потом, и вёрстка не сдвинется ни на пиксель.</div>
+    </div>
+
+    <div class="step">
+      <span class="num">04</span>
+      <h3>Варианты внутри выбранного стиля</h3>
+      <p>Выбрал стиль - не тыкай пальцем в небо дальше, а иди тем же веером внутри эстетики. Первый экран останется, поменяется только тело страницы.</p>
+      <div class="pr">
+        <div class="hd"><span class="lb">💬 Промпт 4 - три варианта тела</span><button class="cp">Скопировать</button></div>
+        <pre>давай оставим версию кислотный плакат, сделай мне три варианта этой же эстетики, поменяй формат тела страницы</pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="num">05</span>
+      <h3>Главная картинка через Higgsfield</h3>
+      <p>Claude сам сходит в Higgsfield, проверит баланс кредитов, сгенерит варианты в 2K и соберёт страницу для примерки - об этом даже просить не надо.</p>
+      <div class="pr">
+        <div class="hd"><span class="lb">💬 Промпт 5 - четыре картинки первого экрана</span><button class="cp">Скопировать</button></div>
+        <pre>берём версию с индексом слева. теперь надо добить главную картинку
+в библиотеке есть примеры первого экрана для этой эстетики, посмотри их
+сделай четыре разные картинки под этот экран, используй higgsfield mcp, качество 2k
+и выведи их одной страницей чтобы я мог переключать</pre>
+      </div>
+      <div class="pr">
+        <div class="hd"><span class="lb">💬 Промпт 6 - цветовые градации</span><button class="cp">Скопировать</button></div>
+        <pre>давай возьмём вариант 4 и сделай несколько его версий, добавь немного цвета
+сейчас всё чёрно белое, хочу лёгкий акцент, покажи так же одной страницей</pre>
+      </div>
+      <div class="hint">💡 <b>Смотри не на красоту картинки,</b> а дружит ли её цвет с акцентом страницы. Жёлтый в картинке и жёлтый в кнопке должны быть одним жёлтым - на живой примерке это видно, в папке нет.</div>
+    </div>
+
+    <div class="step">
+      <span class="num">06</span>
+      <h3>Финальная сборка</h3>
+      <p>Ставим выбранную картинку и просим убрать резкий стык между первым экраном и телом, плюс поочерёдное появление элементов.</p>
+      <div class="pr">
+        <div class="hd"><span class="lb">💬 Промпт 7 - финальная страница</span><button class="cp">Скопировать</button></div>
+        <pre>ставим выбранный вариант как главную картинку на страницу
+посмотри переход между первым экраном и телом, чтобы не было резкого обрыва, сделай мягко
+и при загрузке пусть элементы выплывают по очереди, чтобы ощущалось весомо</pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="num">07</span>
+      <h3>Панель твиков прямо на сайте</h3>
+      <p>Вместо «сделай попремиальнее» - собираем интерфейс настройки поверх дев-сервера. Такую панель можно отдавать заказчику вместе с сайтом.</p>
+      <div class="pr">
+        <div class="hd"><span class="lb">💬 Промпт 8 - панель настроек</span><button class="cp">Скопировать</button></div>
+        <pre>сделай как в claude design, добавь панель твиков поверх дев сервера
+чтобы я мог менять шрифт заголовка, размеры, начертание, акцентные цвета, анимацию
+и отдельно типографику тела: гарнитуру, размер, интерлиньяж
+вообще всё где есть решение по дизайну
+давай агрессивно, выкати максимум настроек, и кнопку скопировать css</pre>
+      </div>
+      <div class="hint">💡 <b>Строчка про типографику тела обязательна.</b> Без неё панель соберётся только под заголовки, а дорого или дёшево выглядит сайт решает как раз мелкий текст.</div>
+    </div>
+  </section>
+
+  <section id="formula">
+    <h2>Формула промпта <span>на дизайн</span></h2>
+    <div class="f4">
+      <div class="fi"><div class="fn">01</div><div class="ft">Эстетика</div><div class="fd">Название стиля плюс пять-восемь конкретных терминов из библиотеки. Не «минимализм», а халфтон, бумажный фон, типографские метки.</div></div>
+      <div class="fi"><div class="fn">02</div><div class="ft">Референс</div><div class="fd">Картинка из своей папки. Формулировка «повторяй ощущение, а не содержание» - мы не копируем чужой сайт.</div></div>
+      <div class="fi"><div class="fn">03</div><div class="ft">Интент</div><div class="fd">Что за продукт, кто читает и что должен подумать за три секунды. Не «сделай красиво».</div></div>
+      <div class="fi"><div class="fn">04</div><div class="ft">Рамки</div><div class="fd">Что всегда и чего никогда. Сюда уезжает весь каталог слопа - самая работающая часть, её почти все пропускают.</div></div>
+    </div>
+  </section>
+
+  <section id="links">
+    <h2>Все <span>ссылки</span></h2>
+    <div class="lks">
+      <a class="lk" href="https://impeccable.style/" target="_blank" rel="noopener"><span class="e">🎯</span><span><b>Impeccable</b><span>Сайт скилла, 23 команды живьём</span></span></a>
+      <a class="lk" href="https://impeccable.style/slop" target="_blank" rel="noopener"><span class="e">🗑</span><span><b>Каталог слопа</b><span>58 паттернов, по которым видно нейронку</span></span></a>
+      <a class="lk" href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener"><span class="e">⭐</span><span><b>Impeccable на GitHub</b><span>Больше 50 тысяч звёзд</span></span></a>
+      <a class="lk" href="https://www.tasteskill.dev/" target="_blank" rel="noopener"><span class="e">🧠</span><span><b>Taste Skill</b><span>Второй дизайн-скилл</span></span></a>
+      <a class="lk" href="https://github.com/Leonxlnx/taste-skill" target="_blank" rel="noopener"><span class="e">⭐</span><span><b>Taste Skill на GitHub</b><span>Под 70 тысяч звёзд</span></span></a>
+      <a class="lk" href="https://higgsfield.ai/mcp" target="_blank" rel="noopener"><span class="e">🖼</span><span><b>Higgsfield MCP</b><span>Коннектор для генерации картинок</span></span></a>
+      <a class="lk" href="https://21st.dev/" target="_blank" rel="noopener"><span class="e">🧩</span><span><b>21st.dev</b><span>Компоненты с готовыми промптами</span></span></a>
+      <a class="lk" href="https://www.awwwards.com/websites/" target="_blank" rel="noopener"><span class="e">🏆</span><span><b>Awwwards</b><span>Сайты дня для библиотеки</span></span></a>
+      <a class="lk" href="https://dribbble.com/search/web-design" target="_blank" rel="noopener"><span class="e">🎨</span><span><b>Dribbble</b><span>Веб-дизайн, сортировка Popular</span></span></a>
+      <a class="lk" href="https://www.pinterest.com/search/pins/?q=web%20design" target="_blank" rel="noopener"><span class="e">📌</span><span><b>Pinterest</b><span>Ещё референсы в библиотеку</span></span></a>
+    </div>
+  </section>
+
+  <div class="cta">
+    <h2>Первые <span>$1200</span> на ИИ - бесплатный интенсив</h2>
+    <div class="cols">
+      <div>
+        <h4>Внутри</h4>
+        <ul>
+          <li>✅ Реальный демо AntiGravity вживую</li>
+          <li>✅ Софт, который за 5 минут находит компании без сайтов с готовыми контактами</li>
+          <li>✅ Кейсы учеников: $1650 за 3 проекта без команды</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Два бонуса в конце</h4>
+        <ul>
+          <li>💰 50 скучных и самых прибыльных ниш без конкуренции</li>
+          <li>🚀 Чек-лист: первые $500 за 7 дней</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ctabot">
+      <span class="free"><b>Бесплатно.</b> Навсегда.</span>
+      <a class="ctabtn" href="https://t.me/IntensivMastaBot" target="_blank" rel="noopener">Забрать интенсив</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fb">Мастодонт</div>
+    <p>AI и нейросети - просто, по делу</p>
+    <p style="margin-top:8px"><a href="https://youtu.be/aTEvOXfXFZQ" target="_blank" rel="noopener">Смотреть видео на YouTube</a></p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.cp').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var pre=btn.closest('.pr').querySelector('pre');
+    navigator.clipboard.writeText(pre.innerText).then(function(){
+      var old=btn.textContent;
+      btn.textContent='✓ Скопировано!';
+      btn.classList.add('ok');
+      setTimeout(function(){ btn.textContent=old; btn.classList.remove('ok'); },2000);
+    });
+  });
+});
+</script>
+</body>
+</html>
