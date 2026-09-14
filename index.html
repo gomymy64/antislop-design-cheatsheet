@@ -207,6 +207,7 @@ footer a{color:var(--a1);text-decoration:none}
 }
 @media (min-width:2200px){ .wrap{max-width:1240px} }
 </style>
+<style>.cta-hit{position:absolute;inset:0;z-index:5;display:block}</style>
 </head>
 <body>
 
@@ -441,7 +442,7 @@ https://github.com/Leonxlnx/taste-skill
     </div>
   </section>
 
-  <div class="cta">
+  <div class="cta" style="position:relative"><a class="cta-hit" href="https://t.me/mastodont_aibot?start=mini_kurs" target="_blank" rel="noopener" aria-label="Забрать интенсив"></a>
     <h2>Первые <span>$2000</span> на ИИ - бесплатный интенсив</h2>
     <div class="cols">
       <div>
@@ -490,21 +491,5 @@ document.querySelectorAll('.cp').forEach(function(btn){
 });
 </script>
 
-<script>
-/* clickable-cta: вся карточка интенсива кликабельна */
-(function(){
-  var sels = '.cta, .cta-wrap, .cta-card, .ctabox, .intensiv-card, .cta-section';
-  document.querySelectorAll(sels).forEach(function(box){
-    if (box.tagName === 'A') return;
-    var link = box.querySelector('a[href*="mastodont_aibot"]');
-    if (!link) return;
-    box.style.cursor = 'pointer';
-    box.addEventListener('click', function(e){
-      if (e.target.closest('a')) return;
-      window.open(link.href, '_blank', 'noopener');
-    });
-  });
-})();
-</script>
 </body>
 </html>
